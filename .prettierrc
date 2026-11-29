@@ -1,0 +1,17 @@
+{
+  "plugins": ["@prettier/plugin-pug"],
+  "tabWidth": 2,
+  "useTabs": false,
+  "singleQuote": true,
+  "printWidth": 100,
+  "overrides": [
+    {
+      "files": "*.pug",
+      "options": {
+        "parser": "pug",
+        "pugSingleQuote": false,
+        "pugAttributeSeparator": "as-needed"
+      }
+    }
+  ]
+}
