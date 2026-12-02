@@ -5,6 +5,12 @@ mixin createMenu(menu, active)
     else
       a(href=value)= key
 
+mixin createMenuBuild(menu, active)
+  each value, key in menu
+    a(href=value)= key
+    if key == "Главная"
+      a.active(href="building.html")= active
+
 mixin createSection(item)
   section
     h3= item.header

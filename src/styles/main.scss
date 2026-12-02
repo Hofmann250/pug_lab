@@ -72,3 +72,29 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+img.big {
+  display: block;
+  width: 40%;
+  margin: 0 auto;
+}
+
+section.description {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2%;
+  padding: 1%;
+
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  img.big {
+    width: 100%;
+  }
+
+  section.description {
+    grid-template-columns: 1fr;
+  }
+}

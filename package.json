@@ -15,7 +15,7 @@
   "devDependencies": {
     "@prettier/plugin-pug": "^3.6.0",
     "chokidar": "^4.0.3",
-    "css-loader": "^6.8.1",
+    "css-loader": "^6.11.0",
     "filemanager-webpack-plugin": "^8.0.0",
     "glob": "^11.0.3",
     "html-webpack-plugin": "^5.5.3",
@@ -24,7 +24,7 @@
     "pug-loader": "^2.4.0",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.1",
-    "style-loader": "^3.3.3",
+    "style-loader": "^3.3.4",
     "webpack": "^5.89.0",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.1"
