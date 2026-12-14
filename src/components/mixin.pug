@@ -1,20 +1,151 @@
 mixin createMenu(menu, active)
-  each value, key in menu
-    if active == key
-      a.active(href=value)= key
-    else
-      a(href=value)= key
+  ul.menu
+    each href, label in menu
+      li.menu__item
+        if active == label
+          a.menu__link.menu__link--active(href=href)= label
+        else
+          a.menu__link(href=href)= label
 
-mixin createMenuBuild(menu, active)
-  each value, key in menu
-    a(href=value)= key
-    if key == "Главная"
-      a.active(href="building.html")= active
+mixin createSearchForm()
+  form.search-form(action="#", method="get")
+    input.search-form__input(type="search", name="search", placeholder="Поиск")
+    button.search-form__button(type="submit", aria-label="Поиск")
+      img.search-form__icon(src=require("../images/search.png"), alt="Поиск")
 
-mixin createSection(item)
-  section
-    h3= item.header
-    img(src=require("../images/" + item.image))
-    p
-      = item.text
-      a(href="#") &hellip;
+mixin createGallery(items)
+  section.gallery
+    each item in items
+      div(class='gallery__item gallery__item--' + item.slot)
+        if item.href
+          a.gallery__link(href=item.href)
+            img.gallery__image(src=require("../images/" + item.image), alt=item.alt)
+        else
+          img.gallery__image(src=require("../images/" + item.image), alt=item.alt)
+
+mixin createMainArticle(item)
+  article.article-card
+    h2.article-card__title= item.title
+    div(class='article-card__body article-card__body--' + item.layout)
+      if item.layout == 'media-right'
+        .article-card__text-col
+          p.article-card__text= item.text
+          div(class='article-card__action article-card__action--' + item.buttonAlign)
+            a.button.button--primary(href=item.href) Подробнее»
+        .article-card__media-col
+          img.article-card__image(src=require("../images/" + item.image), alt=item.alt)
+      else
+        .article-card__media-col
+          img.article-card__image(src=require("../images/" + item.image), alt=item.alt)
+        .article-card__text-col
+          p.article-card__text= item.text
+          div(class='article-card__action article-card__action--' + item.buttonAlign)
+            a.button.button--primary(href=item.href) Подробнее»
+
+mixin createSideArticle(item)
+  article.side-card(id=item.id)
+    .side-card__content
+      h3.side-card__title= item.title
+      p.side-card__text= item.text
+      .side-card__action
+        a.button.button--primary(href=item.href) Подробнее»
+    .side-card__media
+      img.side-card__image(src=require("../images/" + item.image), alt=item.alt)
+
+mixin createUniversityDetail(data)
+  section.detail-page
+    .detail-page__header
+      h1.detail-page__title= data.heading
+    .detail-page__hero
+      .detail-page__media
+        img.detail-page__image(src=require("../images/" + data.image), alt=data.imageAlt)
+      dl.detail-page__facts
+        each value, label in data.facts
+          .detail-page__fact
+            dt.detail-page__fact-label= label
+            dd.detail-page__fact-value= value
+    .detail-page__description
+      each paragraph in data.paragraphs
+        p.detail-page__paragraph= paragraph
+    details.detail-page__accordion(open)
+      summary.detail-page__summary= data.structureTitle
+      ol.detail-page__list
+        each unit in data.structure
+          li.detail-page__list-item= unit
+    details.detail-page__accordion
+      summary.detail-page__summary= data.siteTitle
+      .detail-page__site
+        a.detail-page__external-link(href=data.siteUrl, target="_blank", rel="noopener noreferrer")= data.siteLabel
+    .detail-page__actions
+      a.button.button--secondary(href="index.html") На главную
+      a.button.button--primary(href="table.html") К таблице университетов
+
+mixin createChartControls(config)
+  details.controls__group
+    summary.controls__summary= config.title
+    .controls__panel.controls__panel--chart
+      each group in config.groups
+        fieldset.controls__fieldset
+          legend.controls__legend= group.legend
+          each opt in group.options
+            label.controls__option(for=opt.id)
+              input.controls__radio(type="radio", id=opt.id, name=group.name, value=opt.value, checked=opt.checked)
+              span.controls__option-text= opt.label
+      .controls__actions
+        button.button.button--primary(type="button")= config.buttonText
+
+mixin createFilterControls(config)
+  details.controls__group
+    summary.controls__summary= config.title
+    .controls__panel.controls__panel--filter
+      each field in config.textFields
+        .controls__field
+          label.controls__label(for=field.id)= field.label
+          input.controls__input(type="text", id=field.id, name=field.name)
+      each range in config.rangeFields
+        .controls__field.controls__field--range
+          span.controls__label= range.label
+          .controls__range-inputs
+            label.controls__sublabel(for=range.fromId) от
+            input.controls__input.controls__input--number(type="number", id=range.fromId, name=range.fromName, min=range.min, max=range.max)
+            label.controls__sublabel(for=range.toId) до
+            input.controls__input.controls__input--number(type="number", id=range.toId, name=range.toName, min=range.min, max=range.max)
+      .controls__actions
+        button.button.button--primary(type="button")= config.applyText
+        button.button.button--secondary(type="reset")= config.resetText
+
+mixin createSortControls(config)
+  details.controls__group
+    summary.controls__summary= config.title
+    .controls__panel.controls__panel--sort
+      each level in config.levels
+        .controls__sort-row
+          label.controls__label(for=level.selectId)= level.label
+          select.controls__select(id=level.selectId, name=level.selectName)
+            each opt in config.options
+              option(value=opt.value, selected=opt.selected)= opt.label
+          label.controls__checkbox-label(for=level.descId)
+            input.controls__checkbox(type="checkbox", id=level.descId, name=level.descName)
+            span.controls__option-text по убыванию?
+      .controls__actions
+        button.button.button--primary(type="button", id="btn_sort")= config.buttonText
+
+mixin createUniversityTable(headers, rows)
+  .data-table
+    .data-table__wrapper
+      table.data-table__table
+        thead.data-table__head
+          tr.data-table__row.data-table__row--head
+            each header in headers
+              th.data-table__header= header
+        tbody.data-table__body
+          each row in rows
+            tr.data-table__row
+              td.data-table__cell.data-table__cell--numeric= row.id
+              td.data-table__cell.data-table__cell--title= row.name
+              td.data-table__cell.data-table__cell--numeric= row.year
+              td.data-table__cell= row.city
+              td.data-table__cell= row.country
+              td.data-table__cell= row.type
+              td.data-table__cell= row.language
+              td.data-table__cell.data-table__cell--numeric= row.students

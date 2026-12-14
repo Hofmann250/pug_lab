@@ -1,14 +1,15 @@
 extends template
 
-block nav
-  nav
-    +createMenu(dictMenu, "Главная")
+block append variables
+  - title = mainPageTitle
+  - activeMenu = 'Домашняя страница'
 
 block content
-  .images
-    each pict in listImages
-      a(href="building.html")
-        img(src=require("../images/" + pict))
-  article
-    each item in listSections
-      +createSection(item)
+  +createGallery(galleryItems)
+  section.main-layout
+    .main-layout__primary
+      each article in mainArticles
+        +createMainArticle(article)
+    aside.main-layout__sidebar
+      each sideItem in sideArticles
+        +createSideArticle(sideItem)

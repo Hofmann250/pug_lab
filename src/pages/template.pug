@@ -1,17 +1,23 @@
 include ../components/mixin.pug
 include ../components/data.pug
+
 doctype html
 html(lang="ru")
   head
     meta(charset="UTF-8")
-    meta(name="viewport" content="width=device-width, initial-scale=1.0")
-    title #{ title }
-  body
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{title}
+  body.page
     block header
-      header
-        h2= title
-    block nav
-    block content
+      header.header
+        .header__bar
+          nav.header__nav
+            block nav
+              +createMenu(dictMenu, activeMenu)
+          .header__search
+            +createSearchForm()
+    main.page__content
+      block content
     block footer
-      footer
-        h4 &copy; Пример html-страницы
+      footer.footer
+        p.footer__text= footerText

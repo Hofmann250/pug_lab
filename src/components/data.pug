@@ -1,41 +1,284 @@
 block variables
-  - var title = "Самые высокие здания и сооружения";
-
+  - let title = 'Главная - ВУЗы мира'
+  - let activeMenu = 'Домашняя страница'
+  - const mainPageTitle = 'Главная - ВУЗы мира'
+  - const tablePageTitle = 'Таблица вузов для построения графиков и схем'
+  - const footerText = '© 2026 Гончаров Артём Андреевич группа Б9124-09.03.04(1)'
   -
-    var dictMenu = {
-      'Главная': 'index.html',
-      'Небоскребы': '#',
-      'Башни': '#',
-      'Список': '#'
+    const dictMenu = {
+      'Домашняя страница': 'index.html',
+      'Список университетов мира': 'table.html',
+      'ДВФУ': 'fefu.html',
+      'МГУ': 'index.html#msu'
     }
-
-  - var listImages = ["image1.jpg", "image2.jpg", "image3.jpg", "image4.jpg", "image5.jpg"];
-
   -
-    var listSections = [
+    const galleryItems = [
       {
-        header: 'Бурдж-Халифа в Дубае, ОАЭ',
-        image: 'image7.jpg',
-        text: 'Небоскрёб высотой 828 метров, самое высокое сооружение в мире. Форма здания напоминает сталагмит.'
+        slot: 'slot-1',
+        image: 'fefu.png',
+        alt: 'ДВФУ главное здание',
+        href: 'fefu.html'
       },
       {
-        header: 'Токийское небесное дерево, Япония',
-        image: 'image6.jpg',
-        text: 'Телевизионная башня в районе Сумида самая высокая среди телебашен мира. Высота телебашни вместе с антенной составляет 634 метра.'
+        slot: 'slot-2',
+        image: 'unam.png',
+        alt: 'Национальный автономный университет Мексики',
+        href: null
       },
       {
-        header: 'CN Tower, Канада',
-        image: 'image8.jpg',
-        text: 'Си-Эн Тауэр — самое высокое свободно стоящее сооружение в мире с 1976 по 2007 год. Его высота составляет 553,33 метра.'
+        slot: 'slot-3',
+        image: 'msu.png',
+        alt: 'МГУ имени Ломоносова главный корпус',
+        href: null
+      },
+      {
+        slot: 'slot-4',
+        image: 'oxford.png',
+        alt: 'Оксфорд главное здание',
+        href: null
+      },
+      {
+        slot: 'slot-5',
+        image: 'mit.png',
+        alt: 'MIT главный корпус',
+        href: null
       }
     ]
-
   -
-    var structures = [
+    const mainArticles = [
       {
-        menuItem: 'Ворота Запада, США',
-        pict: 'image1_big.jpg',
-        firstP: 'Арка в Сент-Луисе, также известная под именем «Врата на запад» — мемориал, являющийся частью Джефферсоновского национального экспансионального мемориала, а также визитной карточкой Сент-Луиса, штат Миссури, США.',
-        secondP: 'Арка была спроектирована финско-американским архитектором Эро Саариненом в 1947 году. Её высота 192 метра в самой высокой точке, ширина её основания также 192 метра. Таким образом арка является самым высоким памятником на территории США. Её строительство началось 12 февраля 1963 года и было закончено 28 октября 1965 года. Памятник открылся для посетителей 24 июля 1967 года.'
+        title: 'ДВФУ',
+        layout: 'media-right',
+        buttonAlign: 'right',
+        image: 'fefu.png',
+        alt: 'ДВФУ главное здание',
+        href: 'fefu.html',
+        text: 'Основан в 2011 году в результате объединения четырёх вузов: ДВГУ, ТГЭУ, ДВГТУ (все три — Владивосток) и УГПИ (Уссурийск). Ведёт свою историю от Восточного института — первого высшего учебного заведения на Дальнем Востоке. Филиал университета в Японии имеет аккредитацию Правительством Японии.'
+      },
+      {
+        title: 'Национальный автономный университет Мексики',
+        layout: 'media-left',
+        buttonAlign: 'left',
+        image: 'unam.png',
+        alt: 'Национальный автономный университет Мексики',
+        href: 'table.html',
+        text: 'Государственное учебное заведение, расположенное, большей частью, в Мехико, считающееся крупнейшим по числу студентов университетом в Северной и Южной Америке. Основан 22 сентября 1910 года как либеральная альтернатива римско-католическому Королевскому и Папскому университету Мексики (основан 21 сентября 1551 года королевским указом Карла I Испанского и закрыт либералами в 1867 году). Это единственный университет в Мексике, имеющий среди своих выпускников лауреатов Нобелевской премии: Альфонсо Гарсия Роблес (премия мира), Октавио Пас (литература) и Марио Молина (химия).'
       }
+    ]
+  -
+    const sideArticles = [
+      {
+        id: 'mit',
+        title: 'MIT',
+        image: 'mit.png',
+        alt: 'MIT главный корпус',
+        href: 'table.html',
+        text: 'Частный исследовательский университет в Кембридже, США. Основан в 1861 году. Известен инженерными, физическими и IT-направлениями, а также множеством научных открытий и стартапов.'
+      },
+      {
+        id: 'oxford',
+        title: 'Оксфорд',
+        image: 'oxford.png',
+        alt: 'Оксфорд главное здание',
+        href: 'table.html',
+        text: 'Старейший университет англоязычного мира, расположен в Оксфорде, Великобритания. Обучение там ведётся примерно с 1096 года. Состоит из десятков колледжей, каждый со своими традициями.'
+      },
+      {
+        id: 'msu',
+        title: 'МГУ',
+        image: 'msu.png',
+        alt: 'МГУ имени Ломоносова главный корпус',
+        href: 'table.html',
+        text: 'Крупнейший и старейший классический университет России, основан в 1755 году в Москве. Главное здание на Воробьёвых горах, построенное в 1953 году.'
+      },
+      {
+        id: 'snu',
+        title: 'Seoul National University',
+        image: 'snu.png',
+        alt: 'Корпус Сеульского университета',
+        href: 'table.html',
+        text: 'Крупнейший и самый известный вуз Южной Кореи, расположенный в Сеуле. Наиболее престижный из национальных университетов Южной Кореи.'
+      }
+    ]
+  -
+    const fefuData = {
+      menuItem: 'ДВФУ',
+      pageTitle: 'ДВФУ: общая информация и структура',
+      heading: 'Дальневосточный федеральный университет (ДВФУ)',
+      image: 'fefu.png',
+      imageAlt: 'ДВФУ главное здание',
+      facts: {
+        'Год основания': '1899 (объединён в 2011)',
+        'Город': 'Владивосток',
+        'Страна': 'Россия',
+        'Тип': 'Государственный',
+        'Язык обучения': 'Русский',
+        'Число студентов': '18 000'
+      },
+      paragraphs: [
+        'Дальневосточный федеральный университет (ДВФУ) — федеральный университет во Владивостоке, основан в 2011 году в результате объединения четырёх вузов: ДВГУ, ТГЭУ, ДВГТУ (все три — Владивосток) и УГПИ (Уссурийск). Ведёт свою историю от Восточного института — первого высшего учебного заведения на Дальнем Востоке. Филиал университета в Японии имеет аккредитацию Правительством Японии.',
+        'С 2013 года работает в кампусе на острове Русский, построенном к саммиту АТЭС во Владивостоке в 2012 году.'
+      ],
+      structureTitle: 'Структура университета',
+      structure: [
+        'Политехнический институт (Политех)',
+        'Школа искусств и гуманитарных наук (ШИГН)',
+        'Школа педагогики (ШП)',
+        'Школа экономики и менеджмента (ШЭМ)',
+        'Институт Мирового океана (ИМО)',
+        'Юридическая школа (ЮШ)',
+        'Восточный институт (ВИ)',
+        'Институт математики и компьютерных технологий (ИМиКТ)',
+        'Школа медицины и наук о жизни (ШМиНЖ)',
+        'Институт физической культуры и спорта (ИФКиС)',
+        'Институт наукоёмких технологий и передовых материалов (ИНТиПМ)',
+        'Передовая инженерная школа «Институт биотехнологий, биоинженерии и пищевых систем» (ПИШ)'
+      ],
+      siteTitle: 'Официальный сайт',
+      siteUrl: 'https://www.dvfu.ru/',
+      siteLabel: 'www.dvfu.ru'
+    }
+  -
+    const chartConfig = {
+      title: 'График',
+      buttonText: 'Построить',
+      groups: [
+        {
+          legend: 'Значение по оси OX',
+          name: 'axis_ox',
+          options: [
+            { id: 'ox_country', value: 'country', label: 'Страна', checked: true },
+            { id: 'ox_type', value: 'type', label: 'Тип', checked: false },
+            { id: 'ox_language', value: 'language', label: 'Язык обучения', checked: false },
+            { id: 'ox_city', value: 'city', label: 'Город', checked: false }
+          ]
+        },
+        {
+          legend: 'Значение по оси OY',
+          name: 'axis_oy',
+          options: [
+            { id: 'oy_max_students', value: 'max_students', label: 'Максимальное количество студентов', checked: true },
+            { id: 'oy_min_students', value: 'min_students', label: 'Минимальное количество студентов', checked: false },
+            { id: 'oy_earliest_year', value: 'earliest_year', label: 'Самый ранний год основания', checked: false },
+            { id: 'oy_latest_year', value: 'latest_year', label: 'Самый поздний год основания', checked: false }
+          ]
+        }
+      ]
+    }
+  -
+    const filterConfig = {
+      title: 'Фильтр',
+      applyText: 'Найти',
+      resetText: 'Очистить',
+      textFields: [
+        { id: 'filter_name', name: 'name', label: 'Название' },
+        { id: 'filter_type', name: 'type', label: 'Тип' },
+        { id: 'filter_country', name: 'country', label: 'Страна' },
+        { id: 'filter_city', name: 'city', label: 'Город' },
+        { id: 'filter_language', name: 'language', label: 'Язык обучения' }
+      ],
+      rangeFields: [
+        {
+          label: 'Число студентов',
+          fromId: 'filter_students_from',
+          fromName: 'students',
+          toId: 'filter_students_to',
+          toName: 'students_end',
+          min: 5000,
+          max: 400000
+        },
+        {
+          label: 'Год основания',
+          fromId: 'filter_year_from',
+          fromName: 'year_begin',
+          toId: 'filter_year_to',
+          toName: 'year_end',
+          min: 1096,
+          max: 2026
+        }
+      ]
+    }
+  -
+    const sortConfig = {
+      title: 'Сортировка',
+      buttonText: 'Сортировать',
+      options: [
+        { value: '0', label: 'Название' },
+        { value: '1', label: 'Год основания' },
+        { value: '2', label: 'Город' },
+        { value: '3', label: 'Страна' },
+        { value: '4', label: 'Тип' },
+        { value: '5', label: 'Число студентов' },
+        { value: '6', label: 'Язык обучения' },
+        { value: '7', label: 'Нет', selected: true }
+      ],
+      levels: [
+        { label: 'Первый уровень', selectId: 'sort_level_1', selectName: 'sort_1', descId: 'sort_desc_1', descName: 'desc_sort_1' },
+        { label: 'Второй уровень', selectId: 'sort_level_2', selectName: 'sort_2', descId: 'sort_desc_2', descName: 'desc_sort_2' },
+        { label: 'Третий уровень', selectId: 'sort_level_3', selectName: 'sort_3', descId: 'sort_desc_3', descName: 'desc_sort_3' }
+      ]
+    }
+  -
+    const tableHeaders = [
+      '№',
+      'Университет',
+      'Год основания',
+      'Город',
+      'Страна',
+      'Тип',
+      'Язык обучения',
+      'Число студентов'
+    ]
+  -
+    const universitiesTable = [
+      { id: 1, name: 'Дальневосточный федеральный университет (ДВФУ)', year: 1899, city: 'Владивосток', country: 'Россия', type: 'Государственный', language: 'Русский', students: 18000 },
+      { id: 2, name: 'Massachusetts Institute of Technology (MIT)', year: 1861, city: 'Кембридж', country: 'США', type: 'Частный', language: 'Английский', students: 11500 },
+      { id: 3, name: 'University of Oxford', year: 1096, city: 'Оксфорд', country: 'Великобритания', type: 'Государственный', language: 'Английский', students: 26000 },
+      { id: 4, name: 'МГУ им. М.В. Ломоносова', year: 1755, city: 'Москва', country: 'Россия', type: 'Государственный', language: 'Русский', students: 40000 },
+      { id: 5, name: 'Казанский федеральный университет', year: 1804, city: 'Казань', country: 'Россия', type: 'Государственный', language: 'Русский', students: 45000 },
+      { id: 6, name: 'Уральский федеральный университет', year: 1920, city: 'Екатеринбург', country: 'Россия', type: 'Государственный', language: 'Русский', students: 35000 },
+      { id: 7, name: 'Новосибирский государственный университет', year: 1958, city: 'Новосибирск', country: 'Россия', type: 'Государственный', language: 'Русский', students: 7000 },
+      { id: 8, name: 'University of Ghana', year: 1948, city: 'Аккра (Легон)', country: 'Гана', type: 'Государственный', language: 'Английский', students: 38000 },
+      { id: 9, name: 'University of Nairobi', year: 1956, city: 'Найроби', country: 'Кения', type: 'Государственный', language: 'Английский', students: 84000 },
+      { id: 10, name: 'Addis Ababa University', year: 1950, city: 'Аддис-Абеба', country: 'Эфиопия', type: 'Государственный', language: 'Английский', students: 48000 },
+      { id: 11, name: 'Cairo University', year: 1908, city: 'Гиза', country: 'Египет', type: 'Государственный', language: 'Арабский', students: 155000 },
+      { id: 12, name: 'University of Cape Town', year: 1829, city: 'Кейптаун', country: 'ЮАР', type: 'Государственный', language: 'Английский', students: 29000 },
+      { id: 13, name: 'Stellenbosch University', year: 1918, city: 'Стелленбос', country: 'ЮАР', type: 'Государственный', language: 'Английский', students: 32000 },
+      { id: 14, name: 'Universidad Nacional Autónoma de México (UNAM)', year: 1910, city: 'Мехико', country: 'Мексика', type: 'Государственный', language: 'Испанский', students: 350000 },
+      { id: 15, name: 'Universidad de Buenos Aires', year: 1821, city: 'Буэнос-Айрес', country: 'Аргентина', type: 'Государственный', language: 'Испанский', students: 300000 },
+      { id: 16, name: 'Universidade de São Paulo', year: 1934, city: 'Сан-Паулу', country: 'Бразилия', type: 'Государственный', language: 'Португальский', students: 90000 },
+      { id: 17, name: 'Pontificia Universidad Católica de Chile', year: 1888, city: 'Сантьяго', country: 'Чили', type: 'Частный', language: 'Испанский', students: 28000 },
+      { id: 18, name: 'Universidad Nacional de Colombia', year: 1867, city: 'Богота', country: 'Колумбия', type: 'Государственный', language: 'Испанский', students: 52000 },
+      { id: 19, name: 'University of the West Indies (Mona)', year: 1948, city: 'Кингстон', country: 'Ямайка', type: 'Государственный', language: 'Английский', students: 18000 },
+      { id: 20, name: 'Universiti Malaya', year: 1905, city: 'Куала-Лумпур', country: 'Малайзия', type: 'Государственный', language: 'Малайский', students: 26000 },
+      { id: 21, name: 'Chulalongkorn University', year: 1917, city: 'Бангкок', country: 'Таиланд', type: 'Государственный', language: 'Тайский', students: 33000 },
+      { id: 22, name: 'Universitas Indonesia', year: 1849, city: 'Депок', country: 'Индонезия', type: 'Государственный', language: 'Индонезийский', students: 47000 },
+      { id: 23, name: 'University of the Philippines Diliman', year: 1908, city: 'Кесон-Сити', country: 'Филиппины', type: 'Государственный', language: 'Английский', students: 26000 },
+      { id: 24, name: 'Vietnam National University, Hanoi', year: 1993, city: 'Ханой', country: 'Вьетнам', type: 'Государственный', language: 'Вьетнамский', students: 53000 },
+      { id: 25, name: 'Seoul National University', year: 1946, city: 'Сеул', country: 'Южная Корея', type: 'Государственный', language: 'Корейский', students: 28000 },
+      { id: 26, name: 'Kyoto University', year: 1897, city: 'Киото', country: 'Япония', type: 'Государственный', language: 'Японский', students: 23000 },
+      { id: 27, name: 'Tsinghua University', year: 1911, city: 'Пекин', country: 'Китай', type: 'Государственный', language: 'Китайский', students: 48000 },
+      { id: 28, name: 'Fudan University', year: 1905, city: 'Шанхай', country: 'Китай', type: 'Государственный', language: 'Китайский', students: 31000 },
+      { id: 29, name: 'Jawaharlal Nehru University', year: 1969, city: 'Нью-Дели', country: 'Индия', type: 'Государственный', language: 'Английский', students: 8000 },
+      { id: 30, name: 'University of Delhi', year: 1922, city: 'Нью-Дели', country: 'Индия', type: 'Государственный', language: 'Английский', students: 132000 },
+      { id: 31, name: 'Aligarh Muslim University', year: 1875, city: 'Алигарх', country: 'Индия', type: 'Государственный', language: 'Английский', students: 30000 },
+      { id: 32, name: 'King Saud University', year: 1957, city: 'Эр-Рияд', country: 'Саудовская Аравия', type: 'Государственный', language: 'Арабский', students: 64000 },
+      { id: 33, name: 'University of Tehran', year: 1934, city: 'Тегеран', country: 'Иран', type: 'Государственный', language: 'Персидский', students: 37000 },
+      { id: 34, name: 'Istanbul University', year: 1453, city: 'Стамбул', country: 'Турция', type: 'Государственный', language: 'Турецкий', students: 86000 },
+      { id: 35, name: 'Middle East Technical University', year: 1956, city: 'Анкара', country: 'Турция', type: 'Государственный', language: 'Английский', students: 27000 },
+      { id: 36, name: 'University of Warsaw', year: 1816, city: 'Варшава', country: 'Польша', type: 'Государственный', language: 'Польский', students: 34000 },
+      { id: 37, name: 'Charles University', year: 1348, city: 'Прага', country: 'Чехия', type: 'Государственный', language: 'Чешский', students: 48000 },
+      { id: 38, name: 'Eötvös Loránd University', year: 1635, city: 'Будапешт', country: 'Венгрия', type: 'Государственный', language: 'Венгерский', students: 28000 },
+      { id: 39, name: 'University of Bucharest', year: 1864, city: 'Бухарест', country: 'Румыния', type: 'Государственный', language: 'Румынский', students: 24000 },
+      { id: 40, name: 'University of Belgrade', year: 1808, city: 'Белград', country: 'Сербия', type: 'Государственный', language: 'Сербский', students: 90000 },
+      { id: 41, name: 'University of Ljubljana', year: 1919, city: 'Любляна', country: 'Словения', type: 'Государственный', language: 'Словенский', students: 38000 },
+      { id: 42, name: 'Vilnius University', year: 1579, city: 'Вильнюс', country: 'Литва', type: 'Государственный', language: 'Литовский', students: 20000 },
+      { id: 43, name: 'University of Tartu', year: 1632, city: 'Тарту', country: 'Эстония', type: 'Государственный', language: 'Эстонский', students: 13000 },
+      { id: 44, name: 'University of Iceland', year: 1911, city: 'Рейкьявик', country: 'Исландия', type: 'Государственный', language: 'Исландский', students: 13000 },
+      { id: 45, name: 'University of Helsinki', year: 1640, city: 'Хельсинки', country: 'Финляндия', type: 'Государственный', language: 'Финский', students: 31000 },
+      { id: 46, name: 'Uppsala University', year: 1477, city: 'Уппсала', country: 'Швеция', type: 'Государственный', language: 'Шведский', students: 45000 },
+      { id: 47, name: 'University of Bergen', year: 1946, city: 'Берген', country: 'Норвегия', type: 'Государственный', language: 'Норвежский', students: 18000 },
+      { id: 48, name: 'University of Copenhagen', year: 1479, city: 'Копенгаген', country: 'Дания', type: 'Государственный', language: 'Датский', students: 38000 },
+      { id: 49, name: 'American University of Beirut', year: 1866, city: 'Бейрут', country: 'Ливан', type: 'Частный', language: 'Английский', students: 9000 },
+      { id: 50, name: 'University of Otago', year: 1869, city: 'Данидин', country: 'Новая Зеландия', type: 'Государственный', language: 'Английский', students: 20000 }
     ]

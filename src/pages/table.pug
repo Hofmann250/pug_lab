@@ -1,0 +1,15 @@
+extends template
+
+block append variables
+  - title = tablePageTitle
+  - activeMenu = 'Список университетов мира'
+
+block content
+  section.table-page
+    h1.table-page__title= tablePageTitle
+    section.controls
+      form.controls__form
+        +createChartControls(chartConfig)
+        +createFilterControls(filterConfig)
+        +createSortControls(sortConfig)
+    +createUniversityTable(tableHeaders, universitiesTable)
