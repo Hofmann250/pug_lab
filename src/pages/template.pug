@@ -5,8 +5,7 @@ doctype html
 html(lang="ru")
   head
     meta(charset="UTF-8")
-    meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title #{title}
+    title #{ title }
   body.page
     block header
       header.header
@@ -15,9 +14,9 @@ html(lang="ru")
             block nav
               +createMenu(dictMenu, activeMenu)
           .header__search
-            +createSearchForm()
+            +createSearchForm
     main.page__content
       block content
     block footer
-      footer.footer
-        p.footer__text= footerText
+      include ../components/footer.pug
+        

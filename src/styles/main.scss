@@ -1,5 +1,5 @@
-@use "sass:map";
-@use "sass:list";
+@use 'sass:map';
+@use 'sass:list';
 
 $color-bg-page: #ffffff;
 $color-bg-surface: #fafafa;
@@ -25,20 +25,45 @@ $radius-sm: 4px;
 
 $breakpoints: (
   tablet: 992px,
-  mobile: 640px
+  mobile: 640px,
 );
 
 $article-layouts: (
   media-right: 1fr 1fr,
-  media-left: 0.25fr 1fr
+  media-left: 0.25fr 1fr,
 );
 
 $gallery-slots: (
-  slot-1: (1, 2, 1, 4),
-  slot-2: (2, 4, 1, 2),
-  slot-3: (2, 4, 2, 3),
-  slot-4: (2, 3, 3, 4),
-  slot-5: (3, 4, 3, 4)
+  slot-1: (
+    1,
+    2,
+    1,
+    4,
+  ),
+  slot-2: (
+    2,
+    4,
+    1,
+    2,
+  ),
+  slot-3: (
+    2,
+    4,
+    2,
+    3,
+  ),
+  slot-4: (
+    2,
+    3,
+    3,
+    4,
+  ),
+  slot-5: (
+    3,
+    4,
+    3,
+    4,
+  ),
 );
 
 @mixin flex-box($justify: flex-start, $align: stretch, $gap: 0, $direction: row) {
@@ -191,7 +216,11 @@ $gallery-slots: (
       border-bottom: 1px solid $color-bg-dark-hover;
     }
   }
-
+  @for $i from 1 through 3 {
+    &__link--active-#{$i} {
+      background-color: rgba($color-accent-green, $i * 0.25);
+    }
+  }
   &__link {
     display: inline-block;
     padding: $base-gap ($base-gap * 1.5);
@@ -269,7 +298,12 @@ $gallery-slots: (
 
   &--primary {
     @extend %button-base;
-    @include button-theme($color-accent-blue, $color-accent-blue-border, $color-accent-blue-hover, true);
+    @include button-theme(
+      $color-accent-blue,
+      $color-accent-blue-border,
+      $color-accent-blue-hover,
+      true
+    );
   }
 
   &--secondary {
@@ -576,7 +610,7 @@ $gallery-slots: (
     text-decoration: none;
 
     &:hover {
-      color:$color-accent-green;
+      color: $color-accent-green;
     }
   }
 
@@ -673,7 +707,7 @@ $gallery-slots: (
   }
 
   &__label {
-    font-weight: 600;
+    font-weight: bold;
     font-size: $font-size-base - 1px;
   }
 
@@ -692,6 +726,10 @@ $gallery-slots: (
     font-size: $font-size-base - 1px;
     border: 1px solid $color-border;
     background-color: $color-bg-page;
+  }
+
+  &__input--green {
+    border: 2px solid $color-accent-green;
   }
 
   &__input--number {
