@@ -75,10 +75,7 @@ mixin createUniversityDetail(data)
     details.detail-page__accordion
       summary.detail-page__summary= data.siteTitle
       .detail-page__site
-        a.detail-page__external-link(href=data.siteUrl, target="_blank", rel="noopener noreferrer")= data.siteLabel
-    .detail-page__actions
-      a.button.button--secondary(href="index.html") На главную
-      a.button.button--primary(href="table.html") К таблице университетов
+        a.detail-page__external-link(href=data.siteUrl, target="_blank")= data.siteLabel
 
 mixin createChartControls(config)
   details.controls__group
